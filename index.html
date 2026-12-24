@@ -239,6 +239,21 @@ img.eqthumb.ph{background:var(--s3)}
 body:has(#nav.hide) .tpill{bottom:calc(var(--safe-b) + 18px)}
 .cinfo{background:var(--s2);border-radius:14px;padding:10px 12px;margin-bottom:6px}
 .combohint{font-size:13px;color:var(--p2);background:rgba(139,92,246,.12);border-radius:12px;padding:8px 11px;margin:10px 0 2px}
+
+.mi{background:var(--s2);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:8px}
+.mi:not(.on)>:not(:first-child){opacity:.4}
+.mi .inp{background:var(--s1)}
+.mck{width:34px;height:34px;border-radius:11px;background:var(--s3);color:transparent;font-weight:800;font-size:17px;flex:none}
+.mi.on .mck{background:var(--ok);color:#052e1d}
+.cal .dots .mdot,.legend .mdot{background:transparent;border:1.5px solid #F5C542}
+.guide{position:fixed;inset:0;z-index:85;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(var(--safe-t) + 20px) 20px calc(var(--safe-b) + 24px);background:#0D0A13;transition:background .3s;text-align:center}
+.guide[data-t=hold]{background:#4C1D95}.guide[data-t=rest]{background:#0F2A26}
+.gtop{display:flex;flex-direction:column;gap:2px;font-size:20px;min-height:56px}.gtop span{font-size:15px;color:#E4DBF5}
+.gring{position:relative;width:min(72vw,280px);aspect-ratio:1}.gring svg{width:100%;transform:rotate(-90deg)}
+.gring circle{fill:none;stroke-width:12}.gring .bg{stroke:rgba(255,255,255,.14)}.gring .fg{stroke:#fff;stroke-linecap:round}
+.gnum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:84px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.gph{font-size:30px;font-weight:800}.gcue{font-size:16px;color:#E4DBF5;min-height:24px}
+.gctl{display:flex;gap:8px;width:100%;max-width:420px;margin-top:10px}.gctl .btn{flex:1;background:rgba(255,255,255,.14);padding:14px 6px}
 </style>
 </head>
 <body>
@@ -252,7 +267,7 @@ body:has(#nav.hide) .tpill{bottom:calc(var(--safe-b) + 18px)}
 <script>
 const SEED = {"gyms": [{"id": "gy-xplay", "name": "XPlay", "color": "#E8650A", "emoji": "🔥", "kind": "academia", "archived": false, "updatedAt": 1}, {"id": "gy-swimming", "name": "Swimming", "color": "#4A86F7", "emoji": "🌊", "kind": "academia", "archived": false, "updatedAt": 1}, {"id": "gy-olarias", "name": "Lago de Olarias", "color": "#22B866", "emoji": "🌿", "kind": "ar livre", "archived": false, "updatedAt": 1}], "exercises": [{"id": "ex-supino-maquina-inclinado-pegada-neutra", "name": "Supino Máquina Inclinado (Pegada Neutra)", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-remada-curvada-no-smith-pronada", "name": "Remada Curvada no Smith (Pronada)", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-puxada-fechada-barra-reta", "name": "Puxada Fechada Barra Reta", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-crucifixo-inclinado-na-polia", "name": "Crucifixo Inclinado na Polia", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-rosca-scott-com-barra-w", "name": "Rosca Scott com Barra W", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-rosca-direta-barra-reta", "name": "Rosca Direta Barra Reta", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-triceps-frances-na-polia-com-corda", "name": "Tríceps Francês na Polia com Corda", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-elevacao-lateral-com-halteres", "name": "Elevação Lateral com Halteres", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-agachamento-hack", "name": "Agachamento Hack", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-leg-press-45", "name": "Leg Press 45", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-cadeira-extensora", "name": "Cadeira Extensora", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-cadeira-flexora", "name": "Cadeira Flexora", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-stiff-no-smith", "name": "Stiff no Smith", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-panturrilha-hack", "name": "Panturrilha Hack", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-abdominal-supra-com-corda-na-polia", "name": "Abdominal Supra com Corda na Polia", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-puxada-neutra-barra-h", "name": "Puxada Neutra Barra H", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-pulldown-maquina-unilateral", "name": "Pulldown Máquina Unilateral", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-remada-maquina-pegada-supinada", "name": "Remada Máquina (Pegada Supinada)", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-crucifixo-maquina", "name": "Crucifixo Máquina", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-triceps-testa-no-banco-inclinado-com-barra-w", "name": "Tríceps Testa no Banco Inclinado com Barra W", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-triceps-testa-com-halteres", "name": "Tríceps Testa com Halteres", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-rosca-direta-com-barra-w-no-banco-inclinado", "name": "Rosca Direta com Barra W no Banco Inclinado", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-flexora-unilateral", "name": "Flexora Unilateral", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-flexora-unilateral-deitada-na-polia-com-banco", "name": "Flexora Unilateral Deitada na Polia com Banco", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-flexao-nordica-adaptada", "name": "Flexão Nórdica Adaptada", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-agachamento-hack-invertido", "name": "Agachamento Hack Invertido", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-supino-inclinado-com-halteres", "name": "Supino Inclinado com Halteres", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-remada-maquina-pegada-pronada", "name": "Remada Máquina (Pegada Pronada)", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-crucifixo-deitado-na-polia", "name": "Crucifixo Deitado na Polia", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-rosca-direta-banco-inclinado", "name": "Rosca Direta Banco Inclinado", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-triceps-na-polia-com-corda", "name": "Tríceps na Polia com Corda", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-mesa-flexora", "name": "Mesa Flexora", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-stiff-pes-proximos-com-barra-livre", "name": "Stiff Pés Próximos com Barra Livre", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-panturrilha-no-smith", "name": "Panturrilha no Smith", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-supino-maquina-pegada-pronada", "name": "Supino Máquina (Pegada Pronada)", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-remada-baixa-triangulo", "name": "Remada Baixa Triângulo", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-puxada-aberta-barra-reta", "name": "Puxada Aberta Barra Reta", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-rosca-direta-barra-w", "name": "Rosca Direta Barra W", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-rosca-direta-barra-h", "name": "Rosca Direta Barra H", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-elevacao-lateral-unilateral-na-polia-baixa-neutra", "name": "Elevação Lateral Unilateral na Polia Baixa Neutra", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-abdominal-infra-com-pernas-flexionadas-e-elevacao-de-quadril", "name": "Abdominal Infra com Pernas Flexionadas e Elevação de Quadril", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-the-jack-knife", "name": "The Jack Knife", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-abdominal-infra-isometria-no-banco-declinado", "name": "Abdominal Infra Isometria no Banco Declinado", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-stiff-sumo-com-barra", "name": "Stiff Sumô com Barra", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-agachamento-smith", "name": "Agachamento Smith", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-bulgaro-com-barra", "name": "Búlgaro com Barra", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-elevacao-de-quadril-com-barra", "name": "Elevação de Quadril com Barra", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-panturrilha-sentado-maquina", "name": "Panturrilha Sentado Máquina", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-puxada-articulada-aberta", "name": "Puxada Articulada Aberta", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-pullover-com-halteres", "name": "Pullover com Halteres", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-remada-baixa-pegada-pronada", "name": "Remada Baixa (Pegada Pronada)", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-supino-inclinado-smith", "name": "Supino Inclinado Smith", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-stiff-unilateral", "name": "Stiff Unilateral", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-agachamento-livre-com-barra", "name": "Agachamento Livre com Barra", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-remada-curvada-com-barra-reta-pegada-supinada", "name": "Remada Curvada com Barra Reta (Pegada Supinada)", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-supino-reto-com-halteres", "name": "Supino Reto com Halteres", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-rosca-direta-na-polia-baixa-com-corda", "name": "Rosca Direta na Polia Baixa com Corda", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-triceps-coice-na-polia", "name": "Tríceps Coice na Polia", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-triceps-cruzado-com-polia-alta", "name": "Tríceps Cruzado com Polia Alta", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-crucifixo-inverso-maquina", "name": "Crucifixo Inverso Máquina", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-agachamento-no-bosu", "name": "Agachamento no Bosu", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-levantamento-terra-sumo", "name": "Levantamento Terra Sumô", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-puxada-neutra-triangulo", "name": "Puxada Neutra Triângulo", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-desenvolvimento-em-pe-com-halteres", "name": "Desenvolvimento em Pé com Halteres", "nick": "", "link": "", "updatedAt": 1}, {"id": "ex-elevacao-frontal-na-polia-com-corda", "name": "Elevação Frontal na Polia com Corda", "nick": "", "link": "", "updatedAt": 1}], "routines": [{"id": "rt-yuri-3", "patches": ["y3-b", "y3-rosca-lado", "y3-ajustes-2312"], "name": "YURI 3.0", "start": "2026-12-15", "end": "2027-02-28", "active": true, "updatedAt": 1, "workouts": [{"id": "wk-y3-ua", "name": "Treino 1", "label": "Upper A", "items": [{"type": "ex", "exId": "ex-supino-maquina-inclinado-pegada-neutra", "sets": "4 X 8-12", "load": "30kg/lado", "rest": 120, "instr": ""}, {"type": "ex", "exId": "ex-remada-curvada-no-smith-pronada", "sets": "3 X 8/12", "load": "25kg/lado", "rest": 120, "instr": "Usar a máquina X-Play"}, {"type": "ex", "exId": "ex-puxada-fechada-barra-reta", "sets": "3 X 8-12", "load": "55kg", "rest": 120, "instr": ""}, {"type": "ex", "exId": "ex-crucifixo-inclinado-na-polia", "sets": "4 X 8-12", "load": "20kg", "rest": 120, "instr": "Usar máquina articulada na X-Play"}, {"type": "ex", "exId": "ex-rosca-scott-com-barra-w", "sets": "3 X 5/8", "load": "17,5kg/lado", "rest": 120, "instr": ""}, {"type": "ex", "exId": "ex-rosca-direta-barra-reta", "sets": "3 X 8-12", "load": "7,5kg", "rest": 120, "instr": ""}, {"type": "ex", "exId": "ex-triceps-frances-na-polia-com-corda", "sets": "3 X 8/12", "load": "30kg", "rest": 60, "instr": "Mesma carga e reps em todas as séries"}, {"type": "ex", "exId": "ex-elevacao-lateral-com-halteres", "sets": "2 X 8 + 1 strip set", "load": "", "rest": 90, "instr": "Amplitude total em todas"}]}, {"id": "wk-y3-la", "name": "Treino 2", "label": "Lower A", "items": [{"type": "ex", "exId": "ex-agachamento-hack", "sets": "5 X 6/10", "load": "35kg/lado", "rest": null, "instr": "Agachamento pêndulo na X-Play"}, {"type": "ex", "exId": "ex-leg-press-45", "sets": "4 X 6-10", "load": "200kg", "rest": 120, "instr": "Amplitude total"}, {"type": "ex", "exId": "ex-cadeira-extensora", "sets": "3 X 8/10 + 1 strip set", "load": "84kg", "rest": 120, "instr": ""}, {"type": "ex", "exId": "ex-cadeira-flexora", "sets": "3 X 6-10 + 1 drop set", "load": "90kg", "rest": 120, "instr": ""}, {"type": "ex", "exId": "ex-stiff-no-smith", "sets": "3 X 8-12", "load": "20kg", "rest": 120, "instr": ""}, {"type": "ex", "exId": "ex-panturrilha-hack", "sets": "5 X 12-15", "load": "50kg", "rest": 45, "instr": "Panturrilha na máquina (X-Play), com intervalo curto"}, {"type": "ex", "exId": "ex-abdominal-supra-com-corda-na-polia", "sets": "3 X 12-15", "load": "66kg", "rest": 60, "instr": "Se estiver muito fácil, aumenta a carga"}]}, {"id": "wk-y3-ub", "name": "Treino 3", "label": "Upper B", "items": [{"type": "ex", "exId": "ex-puxada-neutra-barra-h", "sets": "4 X 8-12", "load": "60kg", "rest": 120, "instr": ""}, {"type": "ex", "exId": "ex-pulldown-maquina-unilateral", "sets": "3 X 12", "load": "10kg/lado", "rest": 60, "instr": "Mesma carga e reps em todas as séries"}, {"type": "ex", "exId": "ex-remada-maquina-pegada-supinada", "sets": "3 X 12", "load": "", "rest": 60, "instr": "Mesma carga e reps em todas as séries"}, {"type": "ex", "exId": "ex-crucifixo-maquina", "sets": "4 X 8-12", "load": "", "rest": 120, "instr": ""}, {"type": "ex", "exId": "ex-triceps-testa-no-banco-inclinado-com-barra-w", "sets": "3 X 12", "load": "", "rest": 60, "instr": "Mesma carga e reps em todas as séries"}, {"type": "ex", "exId": "ex-triceps-testa-com-halteres", "sets": "3 X 12", "load": "", "rest": 60, "instr": "Mesma carga e reps em todas as séries"}, {"type": "ex", "exId": "ex-rosca-direta-com-barra-w-no-banco-inclinado", "sets": "3 X 8-12", "load": "7,5kg/lado", "rest": 120, "instr": "Na Swimming, 7kg/lado"}]}, {"id": "wk-y3-lb", "name": "Treino 4", "label": "Lower B", "items": [{"type": "ex", "exId": "ex-flexora-unilateral", "sets": "3 X 12", "load": "", "rest": 60, "instr": "Mesma carga e reps em todas as séries"}, {"type": "ex", "exId": "ex-flexora-unilateral-deitada-na-polia-com-banco", "sets": "3 X 12", "load": "", "rest": 60, "instr": "Mesma carga e reps em todas as séries"}, {"type": "ex", "exId": "ex-flexao-nordica-adaptada", "sets": "3 X 12", "load": "", "rest": 60, "instr": "Mesma carga e reps em todas as séries"}, {"type": "ex", "exId": "ex-cadeira-flexora", "sets": "3 X 6-10 + 1 drop set", "load": "90kg", "rest": 120, "instr": ""}, {"type": "ex", "exId": "ex-agachamento-hack", "sets": "3 X 12", "load": "", "rest": 60, "instr": "Mesma carga e reps em todas as séries"}, {"type": "ex", "exId": "ex-agachamento-hack-invertido", "sets": "3 X 12", "load": "", "rest": 60, "instr": "Mesma carga e reps em todas as séries"}, {"type": "ex", "exId": "ex-panturrilha-hack", "sets": "5 X 12-15", "load": "50kg", "rest": 45, "instr": "Panturrilha na máquina (X-Play), com intervalo curto"}]}]}, {"id": "rt-hpt", "name": "Hpt avançada 4x", "start": "2026-10-13", "end": "2026-12-31", "active": true, "updatedAt": 1, "workouts": [{"id": "wk-hpt-ua", "name": "Treino 1", "label": "Upper A", "items": [{"type": "ex", "exId": "ex-supino-inclinado-com-halteres", "sets": "3 X 6/10", "load": "30kg", "rest": 60, "instr": ""}, {"type": "ex", "exId": "ex-remada-maquina-pegada-pronada", "sets": "3 X 6/10", "load": "54kg", "rest": 60, "instr": "Usar estribo de tecido, com pico de contração de 1 a 2 segundos"}, {"type": "ex", "exId": "ex-puxada-neutra-barra-h", "sets": "3 X 8/12", "load": "108kg", "rest": 60, "instr": ""}, {"type": "ex", "exId": "ex-crucifixo-deitado-na-polia", "sets": "3 X 8/12", "load": "20kg", "rest": 90, "instr": ""}, {"type": "ex", "exId": "ex-rosca-scott-com-barra-w", "sets": "3 X 8/12", "load": "8kg", "rest": 120, "instr": "Rest pause na última série. Após a última, descansa 15 a 20 segundos e executa mais repetições controladas até a falha"}, {"type": "ex", "exId": "ex-rosca-direta-banco-inclinado", "sets": "3 X 8/12", "load": "12kg/lado", "rest": 90, "instr": ""}, {"type": "ex", "exId": "ex-triceps-na-polia-com-corda", "sets": "3 X 8/12", "load": "42kg", "rest": 60, "instr": ""}, {"type": "ex", "exId": "ex-elevacao-lateral-com-halteres", "sets": "1 X 6 + 2 drop set", "load": "12kg - 6", "rest": 90, "instr": ""}]}, {"id": "wk-hpt-la", "name": "Treino 2", "label": "Lower A", "items": [{"type": "ex", "exId": "ex-agachamento-hack", "sets": "1 aquecimento 12 rep + 3 X 6-10", "load": "45kg/lado", "rest": 60, "instr": ""}, {"type": "ex", "exId": "ex-leg-press-45", "sets": "3 X 8-12", "load": "210kg", "rest": 120, "instr": "Usar amplitude adequada"}, {"type": "ex", "exId": "ex-cadeira-extensora", "sets": "3 X 8-12, a última com drop set", "load": "102kg", "rest": 120, "instr": ""}, {"type": "ex", "exId": "ex-mesa-flexora", "sets": "3 X 8-12", "load": "54kg", "rest": 120, "instr": "Concentrando a carga na descida em 3 segundos"}, {"type": "ex", "exId": "ex-stiff-pes-proximos-com-barra-livre", "sets": "2 X 8-10", "load": "20kg/lado", "rest": null, "instr": ""}, {"type": "ex", "exId": "ex-panturrilha-no-smith", "sets": "3 X 15", "load": "50kg/lado", "rest": null, "instr": ""}, {"type": "ex", "exId": "ex-abdominal-supra-com-corda-na-polia", "sets": "3 X 12-15", "load": "66kg", "rest": 60, "instr": "Se estiver muito fácil, aumenta a carga"}]}, {"id": "wk-hpt-ub", "name": "Treino 3", "label": "Upper B", "items": [{"type": "ex", "exId": "ex-supino-maquina-pegada-pronada", "sets": "1 X 12 + 2 X 8 + 1 cluster set", "load": "84kg - cluster", "rest": 60, "instr": "Cluster = 12 reps em 3 blocos de 4, com 15 a 25 segundos entre eles"}, {"type": "ex", "exId": "ex-remada-baixa-triangulo", "sets": "15/12/10/8", "load": "108kg - 8", "rest": 60, "instr": ""}, {"type": "ex", "exId": "ex-puxada-aberta-barra-reta", "sets": "6/8/10/12", "load": "102kg", "rest": 60, "instr": "Aumentando a carga, no cross"}, {"type": "ex", "exId": "ex-rosca-direta-barra-w", "sets": "3 X 8/12", "load": "10kg", "rest": 60, "instr": ""}, {"type": "ex", "exId": "ex-rosca-direta-barra-h", "sets": "3 X 12", "load": "7,5kg/lado", "rest": 60, "instr": ""}, {"type": "ex", "exId": "ex-triceps-frances-na-polia-com-corda", "sets": "3 X 12/15", "load": "30kg", "rest": 60, "instr": ""}, {"type": "ex", "exId": "ex-elevacao-lateral-unilateral-na-polia-baixa-neutra", "sets": "3 X 12/15", "load": "6kg + peso azul", "rest": null, "instr": ""}, {"type": "combo", "parts": [{"type": "ex", "exId": "ex-abdominal-infra-com-pernas-flexionadas-e-elevacao-de-quadril", "sets": "3 X 15", "load": "", "rest": 10, "instr": ""}, {"type": "ex", "exId": "ex-the-jack-knife", "sets": "3 X 15", "load": "", "rest": 10, "instr": ""}, {"type": "ex", "exId": "ex-abdominal-infra-isometria-no-banco-declinado", "sets": "3 X máxima", "load": "", "rest": null, "instr": ""}]}]}, {"id": "wk-hpt-lb", "name": "Treino 4", "label": "Lower B", "items": [{"type": "combo", "parts": [{"type": "ex", "exId": "ex-cadeira-flexora", "sets": "3 X 8/12", "load": "78kg", "rest": 10, "instr": ""}, {"type": "ex", "exId": "ex-stiff-sumo-com-barra", "sets": "3 X 8/10", "load": "20kg/lado", "rest": 90, "instr": ""}]}, {"type": "ex", "exId": "ex-agachamento-smith", "sets": "1 X 10 + 2 X 7 + 1 X 5", "load": "40kg/lado - 5 rep", "rest": 120, "instr": "Ou livre"}, {"type": "ex", "exId": "ex-bulgaro-com-barra", "sets": "3 X 8/12", "load": "10kg/lado", "rest": 90, "instr": ""}, {"type": "ex", "exId": "ex-elevacao-de-quadril-com-barra", "sets": "3 X rest pause", "load": "15kg/lado", "rest": 120, "instr": ""}, {"type": "combo", "parts": [{"type": "ex", "exId": "ex-panturrilha-no-smith", "sets": "4 X 15", "load": "35kg", "rest": 10, "instr": ""}, {"type": "ex", "exId": "ex-panturrilha-sentado-maquina", "sets": "4 X 15", "load": "60kg", "rest": 60, "instr": ""}]}]}]}, {"id": "rt-agosto", "name": "AGOSTO", "start": "2026-08-03", "end": "2026-09-30", "active": false, "updatedAt": 1, "workouts": [{"id": "wk-ago-ua", "name": "Segunda", "label": "Upper A", "items": [{"type": "ex", "exId": "ex-puxada-articulada-aberta", "sets": "4 X 8-12", "load": "82,5", "rest": 120, "instr": ""}, {"type": "ex", "exId": "ex-pullover-com-halteres", "sets": "3 X 12", "load": "26kg", "rest": 60, "instr": "Mesma carga e reps em todas as séries"}, {"type": "ex", "exId": "ex-remada-baixa-pegada-pronada", "sets": "12/10/8/6", "load": "máx 114kg", "rest": 60, "instr": "Pirâmide crescente"}, {"type": "ex", "exId": "ex-supino-inclinado-smith", "sets": "4 X 6-10", "load": "20kg/lado", "rest": 120, "instr": ""}, {"type": "ex", "exId": "ex-crucifixo-inclinado-na-polia", "sets": "3 X 12", "load": "20kg", "rest": 60, "instr": "Mesma carga e reps em todas as séries"}, {"type": "ex", "exId": "ex-rosca-direta-com-barra-w-no-banco-inclinado", "sets": "3 X 8/12", "load": "7kg/lado", "rest": 60, "instr": "Mesma carga e reps em todas as séries"}, {"type": "ex", "exId": "ex-triceps-na-polia-com-corda", "sets": "3 X 8/12", "load": "48kg", "rest": 60, "instr": "Mesma carga e reps em todas as séries. Pegada diamante"}, {"type": "ex", "exId": "ex-elevacao-lateral-unilateral-na-polia-baixa-neutra", "sets": "4 X 8-12", "load": "6kg + peso preto", "rest": 120, "instr": ""}]}, {"id": "wk-ago-la", "name": "Quinta", "label": "Lower A", "items": [{"type": "ex", "exId": "ex-stiff-unilateral", "sets": "4 X 8-12", "load": "34kg barra bilateral", "rest": 120, "instr": ""}, {"type": "ex", "exId": "ex-mesa-flexora", "sets": "5 X 5", "load": "60kg", "rest": 120, "instr": ""}, {"type": "ex", "exId": "ex-agachamento-hack", "sets": "10/8/6/5", "load": "40kg/lado", "rest": 120, "instr": "Pirâmide crescente"}, {"type": "ex", "exId": "ex-agachamento-livre-com-barra", "sets": "5 X 5", "load": "38kg/lado", "rest": 60, "instr": "Mesma carga e reps em todas as séries"}, {"type": "ex", "exId": "ex-elevacao-de-quadril-com-barra", "sets": "3 X 8-12 + isometria falha", "load": "20kg/lado", "rest": 120, "instr": ""}, {"type": "ex", "exId": "ex-panturrilha-no-smith", "sets": "5 X 12-15", "load": "30kg/lado", "rest": null, "instr": ""}]}, {"id": "wk-ago-ub", "name": "Sexta", "label": "Upper B", "items": [{"type": "ex", "exId": "ex-supino-inclinado-com-halteres", "sets": "4 X 5-8", "load": "30kg", "rest": 120, "instr": ""}, {"type": "ex", "exId": "ex-remada-curvada-com-barra-reta-pegada-supinada", "sets": "3 X 8/12", "load": "15kg", "rest": 60, "instr": "Mesma carga e reps em todas as séries"}, {"type": "ex", "exId": "ex-supino-reto-com-halteres", "sets": "10/8/6/5", "load": "30kg - 5", "rest": 120, "instr": ""}, {"type": "ex", "exId": "ex-rosca-direta-na-polia-baixa-com-corda", "sets": "3 X 12", "load": "42kg - 8-10", "rest": 60, "instr": "Preservar o epicôndilo. Mesma carga e reps em todas as séries"}, {"type": "combo", "parts": [{"type": "ex", "exId": "ex-triceps-coice-na-polia", "sets": "3 X 8-12", "load": "30kg/corda", "rest": 60, "instr": "Mesma carga e reps em todas as séries"}, {"type": "ex", "exId": "ex-triceps-cruzado-com-polia-alta", "sets": "3 X 8-12", "load": "15kg", "rest": 120, "instr": ""}]}, {"type": "ex", "exId": "ex-crucifixo-inverso-maquina", "sets": "3 X 12", "load": "30kg", "rest": 60, "instr": "Mesma carga e reps em todas as séries"}, {"type": "ex", "exId": "ex-elevacao-lateral-com-halteres", "sets": "1 X 6 + 2 X 10 + 1 drop set", "load": "10kg/máx", "rest": 120, "instr": ""}]}, {"id": "wk-ago-lb", "name": "Sábado", "label": "Lower B + Especialização", "items": [{"type": "ex", "exId": "ex-panturrilha-no-smith", "sets": "5 X 12-15", "load": "35kg/lado", "rest": null, "instr": ""}, {"type": "ex", "exId": "ex-agachamento-no-bosu", "sets": "3 X 15", "load": "", "rest": 120, "instr": ""}, {"type": "ex", "exId": "ex-leg-press-45", "sets": "5 X 5-8", "load": "100kg/lado", "rest": 120, "instr": ""}, {"type": "ex", "exId": "ex-cadeira-extensora", "sets": "1 X 6 + 2 X 10 + 1 drop set com isometria falha no final", "load": "108kg - 6 rep", "rest": 60, "instr": "Atenção no descanso entre séries"}, {"type": "ex", "exId": "ex-levantamento-terra-sumo", "sets": "3 X 12", "load": "20kg/lado", "rest": 60, "instr": "Mesma carga e reps em todas as séries"}, {"type": "ex", "exId": "ex-puxada-neutra-triangulo", "sets": "12/10/8/8", "load": "96kg/máx", "rest": 60, "instr": "Aumentando a carga"}, {"type": "combo", "parts": [{"type": "ex", "exId": "ex-desenvolvimento-em-pe-com-halteres", "sets": "3 X 12", "load": "12kg", "rest": 60, "instr": "Mesma carga e reps em todas as séries"}, {"type": "ex", "exId": "ex-elevacao-frontal-na-polia-com-corda", "sets": "3 X 12", "load": "20kg", "rest": 60, "instr": "Mesma carga e reps em todas as séries"}]}, {"type": "ex", "exId": "ex-elevacao-lateral-unilateral-na-polia-baixa-neutra", "sets": "3 X 12", "load": "6kg + peso preto", "rest": 60, "instr": "Mesma carga e reps em todas as séries"}]}]}], "sessions": [{"id": "ss-2026-12-18-mfit", "date": "2026-12-18", "start": null, "end": null, "kind": "musculacao", "gymId": "gy-swimming", "routineId": "rt-yuri-3", "workoutId": "wk-y3-la", "withCris": false, "note": "Primeiro treino da YURI 3.0. Importado do MFit, que guarda só a carga da última série, por isso as repetições ficaram em branco.", "imported": true, "updatedAt": 1, "entries": [{"exId": "ex-agachamento-hack", "sets": [{"w": 35, "u": "kg/lado", "r": null, "done": true}, {"w": 35, "u": "kg/lado", "r": null, "done": true}, {"w": 35, "u": "kg/lado", "r": null, "done": true}, {"w": 35, "u": "kg/lado", "r": null, "done": true}, {"w": 35, "u": "kg/lado", "r": null, "done": true}]}, {"exId": "ex-leg-press-45", "sets": [{"w": 200, "u": "kg", "r": null, "done": true}, {"w": 200, "u": "kg", "r": null, "done": true}, {"w": 200, "u": "kg", "r": null, "done": true}, {"w": 200, "u": "kg", "r": null, "done": true}]}, {"exId": "ex-cadeira-extensora", "sets": [{"w": 84, "u": "kg", "r": null, "done": true}, {"w": 84, "u": "kg", "r": null, "done": true}, {"w": 84, "u": "kg", "r": null, "done": true}]}, {"exId": "ex-cadeira-flexora", "sets": [{"w": 90, "u": "kg", "r": null, "done": true}, {"w": 90, "u": "kg", "r": null, "done": true}, {"w": 90, "u": "kg", "r": null, "done": true}]}, {"exId": "ex-stiff-no-smith", "sets": [{"w": 20, "u": "kg", "r": null, "done": true}, {"w": 20, "u": "kg", "r": null, "done": true}, {"w": 20, "u": "kg", "r": null, "done": true}]}, {"exId": "ex-panturrilha-hack", "sets": [{"w": 50, "u": "kg", "r": null, "done": true}, {"w": 50, "u": "kg", "r": null, "done": true}, {"w": 50, "u": "kg", "r": null, "done": true}, {"w": 50, "u": "kg", "r": null, "done": true}, {"w": 50, "u": "kg", "r": null, "done": true}]}, {"exId": "ex-abdominal-supra-com-corda-na-polia", "sets": [{"w": 66, "u": "kg", "r": null, "done": true}, {"w": 66, "u": "kg", "r": null, "done": true}, {"w": 66, "u": "kg", "r": null, "done": true}]}], "cardio": [], "abs": [], "activity": null}]};
 /* ===== Yuri's Gym · núcleo ===== */
-const VERSION = '2.5';
+const VERSION = '2.6';
 const LS_KEY = 'yurisgym:v1';
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -372,16 +387,19 @@ const liveSessions = () => S.sessions.filter(s => !s.deleted);
 // só conta o que foi concluído de verdade: sem descartados, rascunhos, treinos abertos que ficaram pra trás ou treinos vazios
 const sessionHasData = s => s.kind !== 'musculacao' || (s.entries || []).some(e => (e.sets || []).some(x => x.done)) || (s.cardio || []).length > 0 || (s.abs || []).length > 0;
 const isCounted = s => !s.deleted && !s.draft && !(s.start && !s.end) && sessionHasData(s);
-const doneSessions = () => liveSessions().filter(s => s.id !== S.active && isCounted(s));
+// a rotina da manhã é registro à parte: não conta como atividade em lugar nenhum
+const MANHA = 'Rotina da manhã', MANHA_COLOR = '#F5C542', isMorning = s => s.kind === MANHA;
+const doneSessions = () => liveSessions().filter(s => s.id !== S.active && !isMorning(s) && isCounted(s));
 function discardSession(s) { s.deleted = true; s.entries = []; s.cardio = []; s.abs = []; s.prs = []; touch(s); }
-const sessionColor = s => { const g = gymById(s.gymId); return g ? g.color : '#8B5CF6'; };
+const sessionColor = s => { if (isMorning(s)) return MANHA_COLOR; const g = gymById(s.gymId); return g ? g.color : '#8B5CF6'; };
 const KIND = { musculacao: { e: '🏋🏻', n: 'Musculação' }, cardio: { e: '🏃🏻', n: 'Cardio' }, atividade: { e: '🏐', n: 'Atividade' } };
 const sessionTitle = s => {
+  if (isMorning(s)) return MANHA;
   if (s.kind === 'musculacao') { const w = workoutById(s.routineId, s.workoutId); return w ? w.label : 'Musculação'; }
   if (s.kind === 'cardio') return s.cardio && s.cardio.length ? s.cardio.map(c => c.mod).join(' + ') : 'Cardio';
   return s.activity ? s.activity.name : 'Atividade';
 };
-const sessionEmoji = s => s.kind === 'atividade' ? (ACT_EMOJI[s.activity && s.activity.name] || '⚡') : s.kind === 'cardio' ? (CARDIO_EMOJI[s.cardio && s.cardio[0] && s.cardio[0].mod] || '🏃🏻') : '🏋🏻';
+const sessionEmoji = s => isMorning(s) ? '🌅' : s.kind === 'atividade' ? (ACT_EMOJI[s.activity && s.activity.name] || '⚡') : s.kind === 'cardio' ? (CARDIO_EMOJI[s.cardio && s.cardio[0] && s.cardio[0].mod] || '🏃🏻') : '🏋🏻';
 const ACT_EMOJI = { 'Vôlei': '🏐', 'Pilates': '🧘🏻', 'Natação': '🏊🏻', 'Futebol': '⚽', 'Dança': '💃🏻', 'Yoga': '🧘🏻', 'Funcional': '🤸🏻' };
 const CARDIO_EMOJI = { 'Caminhada': '🚶🏻', 'Corrida': '🏃🏻', 'Escada': '🪜', 'Bike': '🚴🏻' };
 
@@ -389,7 +407,7 @@ const CARDIO_EMOJI = { 'Caminhada': '🚶🏻', 'Corrida': '🏃🏻', 'Escada':
 // "4 X 8-12" · "3x8/12" · "15/12/10/8" · "1 X 6 + 2 X 10 + 1 drop set" · "3 X máxima" · "5 X 6/10"
 function parseSets(txt) {
   const t = String(txt || '').toLowerCase().replace(/\s+/g, ' ');
-  const out = { n: 0, targets: [], warm: 0, min: null, max: null, minis: [] };
+  const out = { n: 0, targets: [], warm: 0, min: null, max: null, minis: [], tech: {} };
   const w = t.match(/(\d+)\s*(?:de\s*)?aquecimento/); if (w) out.warm = +w[1];
   const body = t.replace(/\d+\s*(?:de\s*)?aquecimento[^+]*\+?/, '');
   const pyr = !/\dx|\d\s+x/.test(body) && body.match(/(\d+(?:\s*\/\s*\d+){2,})/);
@@ -410,6 +428,9 @@ function parseSets(txt) {
   if (/rest pause/.test(t)) out.minis.push('rest pause');
   if (/cluster/.test(t)) out.minis.push('cluster');
   if (!out.n) out.n = 3;
+  // "2 X 8 + 1 strip set": o strip/drop/cluster é uma série a mais, com a mini série já aberta
+  const rt = /\+\s*(\d+)\s*(drop|strip|cluster)\s*set/g; let q;
+  while ((q = rt.exec(t))) for (let i = 0; i < +q[1]; i++) { out.tech[out.n] = q[2]; out.targets[out.n] = out.targets[out.n - 1] || ''; out.n++; }
   return out;
 }
 // "35kg/lado" · "200kg" · "6kg + peso azul" · "máx 114kg" · "82,5"
@@ -487,7 +508,7 @@ function prCheck(exId, gymId, st) {
 function readyToProgress(exId, gymId, presc) {
   const le = lastLike(exId, gymId, presc); if (!le || !le.same) return false;
   const p = parseSets(presc); if (!p.max) return false;
-  const ds = doneSets(le.e); if (!ds.length || ds.some(x => !x.r)) return false;
+  const ds = (le.e.sets || []).filter((x, i) => x.done && !p.tech[i]); if (!ds.length || ds.some(x => !x.r)) return false;
   const top = i => { const t = p.targets[i] || p.targets[p.targets.length - 1] || ''; const m = String(t).match(/(\d+)\D*$/); return m ? +m[1] : p.max; };
   return ds.every((x, i) => x.r >= top(i)) && (!le.e.effort || le.e.effort === 'fácil' || le.e.effort === 'ok');
 }
@@ -968,7 +989,8 @@ function summaryData(a, b) {
     if (s.activity && s.activity.min && !st.dur) dur += s.activity.min * 60000;
     for (const p of s.prs || []) prs.push(Object.assign({ date: s.date }, p));
   }
-  return { ss, vol, dur, sets, prs, byKind, crisN, km };
+  const morn = morningsIn(a, b), top = k => Math.max(0, ...morn.flatMap(s => (s.abs || []).filter(x => x.id === k).map(x => x.n || x.secs)));
+  return { ss, vol, dur, sets, prs, byKind, crisN, km, morn, mTxt: morn.length ? [morn.length + (morn.length > 1 ? ' rotinas da manhã' : ' rotina da manhã'), top('flexao') && 'até ' + top('flexao') + ' flexões', top('prancha') && 'prancha de ' + fmtSecs(top('prancha'))].filter(Boolean).join(' · ') : '' };
 }
 async function summaryImage(a, b, title) {
   const d = summaryData(a, b);
@@ -1000,6 +1022,7 @@ async function summaryImage(a, b, title) {
     const top = d.prs.slice(0, 2).map(p => exName(p.exId) + ' ' + fmtNum(p.w) + (p.u === 'kg/lado' ? 'kg/lado' : 'kg')).join('  ·  ');
     x.fillText('🏆 ' + top, 80, Math.min(y, 1270));
   }
+  if (d.mTxt) { x.fillStyle = '#F5C542'; x.font = F(30, 650); x.fillText('🌅 ' + d.mTxt, 80, 1318); }
   return new Promise(res => c.toBlob(res, 'image/png'));
 }
 function rr(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
@@ -1162,7 +1185,12 @@ function makeEntry(s, p, key) {
     else if (ref) { w = ref.w; u = ref.u; }
     const tgt = ps.targets[k] || '';
     let r = prev && prev.r && le.same ? prev.r : (tgt && /^\d+/.test(tgt) ? parseInt(tgt) : null);
-    sets.push({ w, u, txt, r, done: false, pre: true, tgt });
+    const st = { w, u, txt, r, done: false, pre: true, tgt }, kind = ps.tech[k];
+    if (kind) { // repete as mini séries da última vez, ou abre uma em branco
+      const old = le && le.e.sets.slice().reverse().find(x => (x.minis || []).some(m => m.kind === kind));
+      st.minis = old ? old.minis.filter(m => m.kind === kind).map(m => ({ kind, w: m.w, r: le.same ? m.r : null })) : [{ kind, w: null, r: null }];
+    }
+    sets.push(st);
   }
   const warm = [];
   for (let k = 0; k < ps.warm; k++) warm.push({ w: null, u: sets[0] ? sets[0].u : 'kg', r: 12, done: false, pre: true });
@@ -1665,6 +1693,7 @@ function finishSheet(s) {
       if (durSet) setDuration(s, dur);
       const tb = $('#tobase', sh); if (tb && tb.classList.contains('on')) { applyToRoutine(s); toast('Treino base atualizado pras próximas vezes'); }
       // tira séries não confirmadas (o rascunho preenchido não é histórico)
+      for (const e of s.entries) for (const x of e.sets) if (x.minis) x.minis = x.minis.filter(m => m.w != null || m.r != null);
       for (const e of s.entries) { e.sets = e.sets.filter(x => x.done); e.warm = e.warm.filter(x => x.done || x.w != null); }
       delete s.draft;
       if (!sessionHasData(s)) { discardSession(s); save(); closeSheet(); woId = null; go('home'); sync(); toast('Treino sem nenhum registro, então não entrou no histórico'); return; }
@@ -1685,6 +1714,143 @@ function changesBox(s) {
 }
 function exDatalist() { return '<datalist id="exlist">' + S.exercises.map(e => `<option value="${esc(e.name)}">`).join('') + '</datalist>'; }
 setInterval(() => { const c = $('#woclock'); const s = S && S.active && S.sessions.find(x => x.id === S.active); if (c && s) c.textContent = fmtClock(Math.floor((Date.now() - s.start) / 1000)); }, 1000);
+
+/* ===== Yuri's Gym · rotina da manhã (vácuo, prancha e flexões) =====
+   Fica fora da meta semanal, dos gráficos de treino e do volume. Tem contador e gráfico próprios.
+   Os itens moram em s.abs, então a planilha já mostra tudo na coluna Extras sem mudar o Code.gs. */
+const fmtSecs = n => n < 60 ? n + 's' : Math.floor(n / 60) + 'min' + (n % 60 ? pad(n % 60) : '');
+const MITEMS = [
+  { id: 'vacuo', name: 'Vácuo abdominal', e: '🫁', def: { sets: 5, secs: 20, rest: 30 } },
+  { id: 'prancha', name: 'Prancha', e: '⏱', def: { sets: 1, secs: 120 } },
+  { id: 'flexao', name: 'Flexões', e: '💪🏻', def: { sets: 1, n: 35 } }
+];
+const mLine = a => a.id === 'vacuo' ? a.sets + ' × ' + a.secs + 's' : a.id === 'prancha' ? fmtSecs(a.secs) : String(a.n);
+const mornings = () => liveSessions().filter(isMorning).sort((a, b) => a.date.localeCompare(b.date));
+const morningsIn = (a, b) => mornings().filter(s => s.date >= a && s.date <= b);
+const morningSummary = s => (s.abs || []).map(a => a.name.split(' ')[0].toLowerCase() + ' ' + mLine(a)).join(' · ');
+
+function morningCard() {
+  const ws = weekStart(new Date()), n = morningsIn(isoDate(ws), isoDate(addDays(ws, 6))).length, today = mornings().find(s => s.date === todayISO());
+  return `<button class="card tight row morning" data-a="morning" style="width:100%;text-align:left;margin:10px 0 0;gap:12px"><div class="ico" style="background:${MANHA_COLOR}22">🌅</div><div class="grow"><b>Rotina da manhã</b><div class="small muted">${today ? 'Feita hoje ✓ · ' + esc(morningSummary(today)) : 'Vácuo, prancha e flexões'}</div></div>${n ? `<span class="badge">${n} na semana</span>` : '<span class="dim">›</span>'}</button>`;
+}
+
+function morningSheet(id) {
+  const ex = id ? S.sessions.find(s => s.id === id) : null, past = mornings().filter(s => s !== ex);
+  const st = { date: ex ? ex.date : todayISO(), note: ex ? ex.note || '' : '', it: {} };
+  for (const m of MITEMS) {
+    const mine = ex && (ex.abs || []).find(a => a.id === m.id);
+    const prev = past.map(s => (s.abs || []).find(a => a.id === m.id)).filter(Boolean).pop();
+    st.it[m.id] = Object.assign({}, m.def, prev, mine, { on: ex ? !!mine : true });
+  }
+  const fld = (k, v, u) => `<div class="inp grow"><input data-mf="${k}" inputmode="numeric" value="${v}"><span class="u">${u}</span></div>`;
+  const fields = { vacuo: a => fld('sets', a.sets, 'séries') + fld('secs', a.secs, 'seg'), prancha: a => fld('pm', Math.floor(a.secs / 60), 'min') + fld('ps', a.secs % 60, 'seg'), flexao: a => fld('n', a.n, 'reps') };
+  const read = sh => {
+    const v = (id, k) => { const i = $(`[data-mi="${id}"] [data-mf="${k}"]`, sh); return i ? Math.max(0, Math.round(num(i.value) || 0)) : null; };
+    const V = st.it.vacuo, P = st.it.prancha, F = st.it.flexao;
+    V.sets = v('vacuo', 'sets'); V.secs = v('vacuo', 'secs'); V.rest = v('vacuo', 'rest'); P.secs = v('prancha', 'pm') * 60 + v('prancha', 'ps'); F.n = v('flexao', 'n');
+    st.note = $('#mnote', sh).value.trim(); st.date = $('#mdate', sh).value || todayISO();
+  };
+  const draw = sh => {
+    sh.innerHTML = `<h2>🌅 Rotina da manhã</h2><p class="small muted" style="margin:-8px 0 12px">Deixe marcado só o que você fez.</p>` +
+      MITEMS.map(m => { const a = st.it[m.id]; return `<div class="mi ${a.on ? 'on' : ''}" data-mi="${m.id}"><div class="row"><button class="mck" data-mt="${m.id}" aria-label="Marcar ${m.name}">✓</button><b class="grow">${m.name}</b>${m.id !== 'flexao' ? `<button class="btn sm" data-mg="${m.id}">▶︎ Guiar</button>` : ''}</div>
+        <div class="row" style="margin-top:8px">${fields[m.id](a)}</div>${m.id === 'vacuo' ? `<div class="row small muted" style="margin-top:8px"><span class="grow">Descanso entre um e outro</span><div class="inp" style="width:104px;height:38px"><input data-mf="rest" inputmode="numeric" value="${a.rest}" style="font-size:15px"><span class="u">seg</span></div></div>` : ''}</div>`; }).join('') +
+      `<div class="field" style="margin-top:12px"><label>Quando foi?</label><input type="date" id="mdate" value="${st.date}" max="${todayISO()}"></div>
+      <div class="field"><label>Observações</label><div class="row" style="align-items:flex-start"><textarea id="mnote" style="min-height:52px">${esc(st.note)}</textarea><button class="micbtn" data-mic="mnote">🎙️</button></div></div>
+      <button class="btn pri block big" id="mok">Salvar ✓</button>`;
+    sheetChrome(sh);
+    $$('[data-mt]', sh).forEach(b => b.onclick = () => { read(sh); const a = st.it[b.dataset.mt]; a.on = !a.on; draw(sh); });
+    $$('[data-mg]', sh).forEach(b => b.onclick = () => {
+      read(sh); const a = st.it[b.dataset.mg], isV = b.dataset.mg === 'vacuo';
+      if (!a.secs || (isV && !a.sets)) return toast('Coloca o tempo primeiro');
+      guideOpen(isV ? { title: 'Vácuo', sets: a.sets, secs: a.secs, rest: a.rest } : { title: 'Prancha', sets: 1, secs: a.secs, rest: 0 }, r => {
+        if (isV) { if (!r.sets) return; a.sets = r.sets; } else { if (r.secs < 5) return; a.secs = r.secs; }
+        a.on = true; draw(sh); toast((isV ? 'Vácuo ' : 'Prancha ') + mLine(Object.assign({ id: b.dataset.mg }, a)) + ' ✓');
+      });
+    });
+    $('#mok', sh).onclick = () => {
+      read(sh);
+      const ok = { vacuo: a => a.sets && a.secs, prancha: a => a.secs, flexao: a => a.n };
+      const abs = MITEMS.filter(m => st.it[m.id].on && ok[m.id](st.it[m.id])).map(m => {
+        const a = st.it[m.id], o = { id: m.id, name: m.name, sets: m.id === 'vacuo' ? a.sets : 1 };
+        if (m.id === 'flexao') { o.n = a.n; o.reps = String(a.n); } else { o.secs = a.secs; o.reps = fmtSecs(a.secs); }
+        if (m.id === 'vacuo') o.rest = a.rest;
+        return o;
+      });
+      if (!abs.length) return toast('Marca pelo menos um exercício');
+      const best = k => Math.max(0, ...past.map(s => (s.abs || []).find(a => a.id === k)).filter(Boolean).map(a => a.n || a.secs));
+      const rec = ['flexao', 'prancha'].map(k => abs.find(a => a.id === k)).find(a => a && best(a.id) && (a.n || a.secs) > best(a.id));
+      const s = ex || { id: uid('ss'), start: null, end: null, kind: MANHA, gymId: null, routineId: null, workoutId: null, withCris: false, entries: [], cardio: [], activity: null, prs: [] };
+      s.date = st.date; s.abs = abs; s.note = st.note; touch(s); if (!ex) S.sessions.push(s);
+      save(); closeSheet(); render(); sync();
+      if (rec) setTimeout(() => celebrate(rec.name + ' · ' + mLine(rec)), 250); else toast(ex ? 'Rotina atualizada ✓' : 'Rotina da manhã salva 🌅');
+    };
+  };
+  const sh = openSheet(''); draw(sh);
+  sh.addEventListener('pointerdown', ev => { if (ev.target.closest('[data-mic="mnote"]')) micStart(ev, t => { const ta = $('#mnote', sh); ta.value = (ta.value ? ta.value + ' ' : '') + t; }, { fallback: () => $('#mnote', sh).focus() }); });
+}
+
+/* ---------- temporizador guiado ---------- */
+// sons próprios: valem mesmo com o descanso no Timer do iPhone, porque aqui a troca é rápida demais pra sair do app
+function tone(f, d = .18) {
+  if (!S.local.sound) return;
+  try {
+    mixWithMusic(); actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume();
+    const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.45, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + d + .02);
+  } catch (e) {}
+}
+function guideOpen(cfg, onEnd) {
+  const PH = [{ t: 'prep', s: 5 }];
+  for (let i = 1; i <= cfg.sets; i++) { PH.push({ t: 'hold', s: cfg.secs, i }); if (i < cfg.sets && cfg.rest) PH.push({ t: 'rest', s: cfg.rest, i }); }
+  let k = 0, end = Date.now() + PH[0].s * 1000, paused = 0, done = 0, held = 0, lastSec = null, lock = null, closed = false;
+  const vac = cfg.title === 'Vácuo', o = document.createElement('div'); o.className = 'guide'; document.body.appendChild(o);
+  const wake = async () => { try { if (navigator.wakeLock && !closed) lock = await navigator.wakeLock.request('screen'); } catch (e) {} };
+  const vis = () => { if (document.visibilityState === 'visible') wake(); };
+  document.addEventListener('visibilitychange', vis); wake(); tone(660);
+  const R = 118, C = 2 * Math.PI * R;
+  o.innerHTML = `<div class="gtop"><b>${esc(cfg.title)}</b><span id="gset"></span></div><div class="gring"><svg viewBox="0 0 260 260"><circle cx="130" cy="130" r="${R}" class="bg"/><circle cx="130" cy="130" r="${R}" class="fg" id="garc" stroke-dasharray="${C}"/></svg><div class="gnum" id="gnum"></div></div><div class="gph" id="gph"></div><div class="gcue" id="gcue"></div><div class="gctl"><button class="btn" id="gstop">■ Parar</button><button class="btn" id="gpause">❚❚ Pausar</button><button class="btn" id="gskip">Pular ›</button></div>`;
+  const paint = left => {
+    const p = PH[k], sec = Math.ceil(left / 1000);
+    o.dataset.t = p.t; $('#garc', o).style.strokeDashoffset = C * (1 - Math.max(0, left) / (p.s * 1000));
+    if (sec === lastSec) return;
+    if (lastSec != null && p.t !== 'hold' && sec <= 3 && sec > 0) tone(660, .1);
+    lastSec = sec;
+    $('#gnum', o).textContent = sec >= 60 ? fmtClock(sec) : sec;
+    $('#gset', o).textContent = cfg.sets > 1 ? (p.t === 'rest' ? 'próxima é a ' + (p.i + 1) + ' de ' + cfg.sets : 'série ' + (p.i || 1) + ' de ' + cfg.sets) : '';
+    $('#gph', o).textContent = p.t === 'prep' ? 'Prepara' : p.t === 'rest' ? 'Descansa' : 'Segura!';
+    $('#gcue', o).textContent = !vac ? (p.t === 'prep' ? 'Entra na posição' : 'Quadril alinhado e abdômen firme') : p.t === 'hold' ? 'Umbigo em direção à coluna' : p.t === 'prep' || sec <= 8 ? 'Inspira pelo nariz e solta todo o ar' : 'Respira normalmente';
+  };
+  const finish = () => {
+    if (closed) return; closed = true; clearInterval(iv); document.removeEventListener('visibilitychange', vis);
+    try { lock && lock.release(); } catch (e) {}
+    o.remove(); onEnd({ sets: done, secs: held });
+  };
+  const leave = () => { // fecha a fase atual e passa pra próxima
+    const p = PH[k]; if (p.t === 'hold') { done++; held = p.s; }
+    if (++k >= PH.length) { tone(880); setTimeout(() => tone(1175, .4), 200); return finish(); }
+    lastSec = null; tone(PH[k].t === 'hold' ? 1175 : 520, .35);
+  };
+  const tick = () => { if (paused || closed) return; while (!closed && Date.now() >= end) { leave(); if (!closed) end += PH[k].s * 1000; } if (!closed) paint(end - Date.now()); };
+  const iv = setInterval(tick, 100); tick();
+  $('#gpause', o).onclick = () => { if (paused) { end = Date.now() + paused; paused = 0; } else paused = Math.max(1, end - Date.now()); $('#gpause', o).textContent = paused ? '▶︎ Voltar' : '❚❚ Pausar'; };
+  $('#gskip', o).onclick = () => { // pular no meio de uma série não conta como série feita
+    if (PH[k].t === 'hold') { if (!vac) held = PH[k].s - Math.ceil((paused || end - Date.now()) / 1000); if (++k >= PH.length) return finish(); lastSec = null; } else leave();
+    if (!closed) { end = Date.now() + PH[k].s * 1000; if (paused) { paused = 0; $('#gpause', o).textContent = '❚❚ Pausar'; } tick(); }
+  };
+  $('#gstop', o).onclick = () => { if (!vac && PH[k].t === 'hold') held = PH[k].s - Math.ceil((paused || end - Date.now()) / 1000); finish(); };
+}
+
+/* ---------- evolução da rotina ---------- */
+function morningEvo() {
+  const all = mornings(); if (!all.length) return '';
+  const k = UI.mItem || 'flexao', now = new Date(), ws = weekStart(now), m0 = isoDate(new Date(now.getFullYear(), now.getMonth(), 1));
+  const val = { flexao: a => a.n, prancha: a => a.secs, vacuo: a => a.sets * a.secs };
+  const pts = all.map(s => ({ s, a: (s.abs || []).find(a => a.id === k) })).filter(x => x.a).map(({ s, a }) => ({ x: parseISO(s.date), y: val[k](a), label: mLine(a) }));
+  return `<div class="sec">Rotina da manhã 🌅</div><div class="card"><div class="grid2" style="margin-bottom:12px"><div class="stat"><div class="v">${morningsIn(isoDate(ws), isoDate(addDays(ws, 6))).length}</div><div class="l">nessa semana</div></div><div class="stat"><div class="v">${all.filter(s => s.date >= m0).length}</div><div class="l">no mês</div></div></div>
+    <div class="seg" style="margin-bottom:8px">${[['flexao', 'Flexões'], ['prancha', 'Prancha'], ['vacuo', 'Vácuo']].map(([v, l]) => `<button class="${k === v ? 'on' : ''}" data-a="m-item" data-v="${v}">${l}</button>`).join('')}</div>
+    ${lineChart([{ name: 'Manhã', color: MANHA_COLOR, points: pts }])}<div class="tiny dim">${{ flexao: 'Flexões seguidas em cada dia.', prancha: 'Tempo de prancha, em segundos.', vacuo: 'Tempo total segurando o vácuo, em segundos (séries × tempo).' }[k]} Não entra na meta semanal.</div></div>`;
+}
 
 /* ===== Yuri's Gym · telas ===== */
 const UI = { view: 'home', month: null, sel: null, evoTab: 'cons', exSel: null, metric: 'max', exQ: '', resTab: 'week', more: null, rtSel: null };
@@ -1730,6 +1896,7 @@ function renderHome() {
   h += `</div></div>`;
   if (!act) h += `<button class="btn pri block big" style="margin:16px 0 10px" data-a="start">Começar 💪🏻</button>`;
   h += `<div class="row" style="margin:${act ? '14px' : '0'} 0 4px"><button class="btn sm grow" data-a="quick-log">✍🏻 Registrar depois</button><button class="btn sm grow" data-a="week-sum">📊 Resumo da semana</button></div>`;
+  h += morningCard();
 
   // pronto pra subir
   const ups = [];
@@ -1747,7 +1914,7 @@ function renderHome() {
 }
 function sessionLi(s) {
   const g = gymById(s.gymId), st = sessionStats(s);
-  const sub = [g && g.name, s.kind === 'musculacao' ? st.sets + ' séries' : s.kind === 'cardio' ? (s.cardio || []).map(cardioLine).join(' · ') : s.activity ? [s.activity.min && s.activity.min + ' min', s.activity.intensity].filter(Boolean).join(' · ') : '', st.dur > 60000 && fmtDur(st.dur)].filter(Boolean).join(' · ');
+  const sub = isMorning(s) ? morningSummary(s) : [g && g.name, s.kind === 'musculacao' ? st.sets + ' séries' : s.kind === 'cardio' ? (s.cardio || []).map(cardioLine).join(' · ') : s.activity ? [s.activity.min && s.activity.min + ' min', s.activity.intensity].filter(Boolean).join(' · ') : '', st.dur > 60000 && fmtDur(st.dur)].filter(Boolean).join(' · ');
   return `<button class="li" style="width:100%;text-align:left" data-a="sess-open" data-id="${s.id}"><div class="ico" style="background:${sessionColor(s)}22;color:${sessionColor(s)}">${sessionEmoji(s)}</div><div class="grow"><div class="row" style="gap:6px"><b>${esc(sessionTitle(s))}</b>${s.withCris ? '<span class="badge cris">Cris</span>' : ''}${(s.prs || []).length ? '<span class="badge pr">🏆 ' + s.prs.length + '</span>' : ''}</div><div class="small muted">${fmtDateLong(s.date)}${sub ? ' · ' + esc(sub) : ''}</div></div><span class="dim">›</span></button>`;
 }
 
@@ -1820,18 +1987,19 @@ function quickSheet(kind, gymId, date, editId) {
 /* ---------- histórico ---------- */
 function renderHist() {
   const now = new Date(); if (!UI.month) UI.month = new Date(now.getFullYear(), now.getMonth(), 1);
-  const m = UI.month, first = weekStart(m);
+  const m = UI.month, first = weekStart(m), morn = new Set(mornings().map(s => s.date));
   let h = `<div class="card"><div class="row between" style="margin-bottom:10px"><button class="btn sm ghost" data-a="m-prev">‹</button><b style="text-transform:capitalize">${MES[m.getMonth()]} ${m.getFullYear()}</b><button class="btn sm ghost" data-a="m-next">›</button></div><div class="cal">`;
   ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'].forEach(d => h += `<div class="h">${d}</div>`);
   for (let i = 0; i < 42; i++) {
     const d = addDays(first, i), iso = isoDate(d); if (i >= 35 && d.getMonth() !== m.getMonth()) break;
     const ss = doneSessions().filter(s => s.date === iso);
-    h += `<button class="d ${d.getMonth() !== m.getMonth() ? 'out' : ''} ${iso === todayISO() ? 'today' : ''} ${UI.sel === iso ? 'sel' : ''}" data-a="day" data-d="${iso}">${d.getDate()}<span class="dots">${ss.slice(0, 3).map(s => `<i style="background:${sessionColor(s)}"></i>`).join('')}</span></button>`;
+    h += `<button class="d ${d.getMonth() !== m.getMonth() ? 'out' : ''} ${iso === todayISO() ? 'today' : ''} ${UI.sel === iso ? 'sel' : ''}" data-a="day" data-d="${iso}">${d.getDate()}<span class="dots">${ss.slice(0, 3).map(s => `<i style="background:${sessionColor(s)}"></i>`).join('')}${morn.has(iso) ? `<i class="mdot"></i>` : ''}</span></button>`;
   }
-  h += `</div><div class="legend" style="margin-top:12px">${S.gyms.filter(g => !g.archived).map(g => `<span><i style="background:${g.color}"></i>${esc(g.name)}</span>`).join('')}</div></div>`;
+  h += `</div><div class="legend" style="margin-top:12px">${S.gyms.filter(g => !g.archived).map(g => `<span><i style="background:${g.color}"></i>${esc(g.name)}</span>`).join('')}${morn.size ? '<span><i class="mdot"></i>Rotina da manhã</span>' : ''}</div></div>`;
   const a = isoDate(m), b = isoDate(new Date(m.getFullYear(), m.getMonth() + 1, 0));
-  const list = doneSessions().filter(s => UI.sel ? s.date === UI.sel : (s.date >= a && s.date <= b)).sort((x, y) => (y.date + (y.end || 0)).localeCompare(x.date + (x.end || 0)));
-  h += `<div class="sec">${UI.sel ? fmtDateLong(UI.sel) : 'No mês · ' + list.length + ' atividades'}</div>`;
+  const list = [...doneSessions(), ...mornings()].filter(s => UI.sel ? s.date === UI.sel : (s.date >= a && s.date <= b)).sort((x, y) => (y.date + (y.end || 0)).localeCompare(x.date + (x.end || 0)));
+  const nm = list.filter(isMorning).length;
+  h += `<div class="sec">${UI.sel ? fmtDateLong(UI.sel) : 'No mês · ' + (list.length - nm) + (list.length - nm === 1 ? ' atividade' : ' atividades') + (nm ? ' · ' + nm + (nm > 1 ? ' manhãs' : ' manhã') : '')}</div>`;
   h += list.length ? `<div class="card tight">${list.map(sessionLi).join('')}</div>` : `<div class="card empty">${UI.sel ? 'Dia de descanso 😌' : 'Nada registrado nesse mês'}</div>`;
   if (UI.sel) h += `<button class="btn sm ghost block" data-a="day" data-d="">Ver o mês inteiro</button>`;
   return h;
@@ -1839,7 +2007,7 @@ function renderHist() {
 function sessionSheet(id) {
   const s = S.sessions.find(x => x.id === id); if (!s) return;
   const g = gymById(s.gymId), st = sessionStats(s), r = routineById(s.routineId);
-  let h = `<h2>${esc(sessionTitle(s))}</h2><div class="row wrap" style="gap:6px;margin:-6px 0 12px"><span class="chip" style="padding:4px 10px"><span class="dot" style="background:${sessionColor(s)}"></span>${esc(g ? g.name : '')}</span><span class="small muted">${fmtDateLong(s.date)}${r ? ' · ' + esc(r.name) : ''}</span>${s.withCris ? '<span class="badge cris">com o Cris</span>' : ''}</div>`;
+  let h = `<h2>${esc(sessionTitle(s))}</h2><div class="row wrap" style="gap:6px;margin:-6px 0 12px"><span class="chip" style="padding:4px 10px"><span class="dot" style="background:${sessionColor(s)}"></span>${esc(g ? g.name : isMorning(s) ? 'Manhã' : '')}</span><span class="small muted">${fmtDateLong(s.date)}${r ? ' · ' + esc(r.name) : ''}</span>${s.withCris ? '<span class="badge cris">com o Cris</span>' : ''}</div>`;
   if (s.kind === 'musculacao') h += `<div class="grid3" style="margin-bottom:12px">${durTile(st.dur)}<div class="stat"><div class="v">${st.sets}</div><div class="l">séries</div></div><div class="stat"><div class="v">${st.vol ? fmtNum(Math.round(st.vol / 100) / 10) + 't' : '–'}</div><div class="l">volume</div></div></div>${durBox(st.dur, false)}`;
   for (const e of s.entries || []) {
     if (!e.sets.some(x => x.done)) continue;
@@ -1848,7 +2016,7 @@ function sessionSheet(id) {
       ${equipLineSmall(e)}${e.note ? `<div class="small" style="margin-top:4px">📝 ${esc(e.note)}</div>` : ''}${e.sets.filter(x => x.note).map(x => `<div class="tiny muted">• ${esc(x.note)}</div>`).join('')}</div></div>`;
   }
   for (const c of s.cardio || []) h += `<div class="li"><div class="ico">${CARDIO_EMOJI[c.mod] || '🏃🏻'}</div><div class="grow"><b>${esc(c.mod)}</b><div class="small muted">${cardioLine(c)}</div>${c.note ? `<div class="small">📝 ${esc(c.note)}</div>` : ''}</div></div>`;
-  for (const a of s.abs || []) h += `<div class="li"><div class="ico">🔥</div><div class="grow"><b>${esc(a.name)}</b><div class="small muted">${absLine(a)}</div></div></div>`;
+  for (const a of s.abs || []) h += `<div class="li"><div class="ico">${isMorning(s) ? (MITEMS.find(m => m.id === a.id) || {}).e || '🔥' : '🔥'}</div><div class="grow"><b>${esc(a.name)}</b><div class="small muted">${isMorning(s) ? mLine(a) : absLine(a)}</div></div></div>`;
   if (s.activity) h += `<div class="li"><div class="ico">${ACT_EMOJI[s.activity.name] || '⚡'}</div><div class="grow"><b>${esc(s.activity.name)}</b><div class="small muted">${[s.activity.min && s.activity.min + ' min', s.activity.intensity].filter(Boolean).join(' · ')}</div>${s.activity.note ? `<div class="small">📝 ${esc(s.activity.note)}</div>` : ''}</div></div>`;
   if (s.note) h += `<div class="card tight" style="margin-top:12px">📝 ${esc(s.note)}</div>`;
   h += `<div class="row" style="margin-top:14px"><button class="btn grow" id="sedit">Editar</button><button class="btn ghost danger" id="sdel">Excluir</button></div>`;
@@ -1856,6 +2024,7 @@ function sessionSheet(id) {
     if (s.kind === 'musculacao') wireDur(sh, ms => { setDuration(s, ms); touch(s); save(); render(); sync(); toast('Duração atualizada pra ' + fmtDur(ms) + ' ✓'); });
     $('#sedit', sh).onclick = () => {
       closeSheet(true);
+      if (isMorning(s)) return morningSheet(s.id);
       if (s.kind === 'musculacao') { woId = s.id; openKey = null; go('wo'); }
       else quickSheet(s.kind, s.gymId, s.date, s.id);
     };
@@ -1880,6 +2049,7 @@ function evoCons() {
   h += `<div class="grid3" style="margin-bottom:12px"><div class="stat"><div class="v">${month.length}</div><div class="l">no mês</div></div><div class="stat"><div class="v">${minutes ? fmtDur(minutes * 60000) : '–'}</div><div class="l">de atividade</div></div><div class="stat"><div class="v">${month.filter(s => s.withCris).length}</div><div class="l">com o Cris</div></div></div>`;
   const kinds = {}; month.forEach(s => { const k = s.kind === 'musculacao' ? 'Musculação' : sessionTitle(s); kinds[k] = (kinds[k] || 0) + 1; });
   if (Object.keys(kinds).length) h += `<div class="card tight"><b>No mês</b>${Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="li"><div class="grow">${esc(k)}</div><b>${v}</b></div>`).join('')}</div>`;
+  h += morningEvo();
   const prs = doneSessions().flatMap(s => (s.prs || []).map(p => ({ ...p, date: s.date, gymId: s.gymId }))).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8);
   h += `<div class="sec">Recordes recentes 🏆</div>` + (prs.length ? `<div class="card tight">${prs.map(p => `<div class="li"><span style="width:10px;height:10px;border-radius:50%;background:${(gymById(p.gymId) || {}).color}"></span><div class="grow"><b>${esc(exName(p.exId))}</b><div class="small muted">${fmtDate(p.date)} · ${fmtNum(p.w)}${unitShort(p.u)}${p.type === 'reps' ? ' × ' + p.r : ''}${p.prev != null ? ' (antes ' + (p.type === 'reps' ? p.prev + ' reps' : fmtNum(p.prev)) + ')' : ''}</div></div></div>`).join('')}</div>` : `<div class="card empty">Os recordes aparecem aqui conforme você treina</div>`);
   return h;
@@ -1938,7 +2108,7 @@ function evoRes() {
   const d = summaryData(a, b);
   let h = `<div class="seg" style="margin-bottom:12px">${Object.entries(P).map(([k, v]) => `<button class="${UI.resTab === k ? 'on' : ''}" data-a="res-tab" data-v="${k}">${v[0]}</button>`).join('')}</div>`;
   h += `<div class="hero"><div class="small muted">${fmtDate(a)} a ${fmtDate(b)}</div><div class="grid2" style="margin-top:10px"><div class="stat"><div class="v">${d.ss.length}</div><div class="l">atividades</div></div><div class="stat"><div class="v">${d.dur ? fmtDur(d.dur) : '–'}</div><div class="l">em movimento</div></div><div class="stat"><div class="v">${d.vol ? fmtNum(Math.round(d.vol / 100) / 10) + 't' : '–'}</div><div class="l">de volume</div></div><div class="stat"><div class="v">${d.prs.length}</div><div class="l">recordes</div></div></div>
-    <div class="small muted" style="margin-top:10px">${d.byKind.musculacao} musculação · ${d.byKind.cardio} cardio${d.km ? ' (' + fmtNum(d.km) + ' km)' : ''} · ${d.byKind.atividade} outras${d.crisN ? ' · ' + d.crisN + ' com o Cris' : ''}</div></div>`;
+    <div class="small muted" style="margin-top:10px">${d.byKind.musculacao} musculação · ${d.byKind.cardio} cardio${d.km ? ' (' + fmtNum(d.km) + ' km)' : ''} · ${d.byKind.atividade} outras${d.crisN ? ' · ' + d.crisN + ' com o Cris' : ''}</div>${d.mTxt ? `<div class="small" style="margin-top:6px;color:${MANHA_COLOR}">🌅 ${d.mTxt}</div>` : ''}</div>`;
   h += `<button class="btn pri block" style="margin:14px 0" data-a="share-sum" data-p="${UI.resTab}">📤 Gerar imagem pro Cris</button>`;
   h += d.ss.length ? `<div class="card tight">${d.ss.slice().reverse().map(sessionLi).join('')}</div>` : `<div class="card empty">Nada registrado nesse período ainda</div>`;
   if (d.prs.length) h += `<div class="sec">Recordes 🏆</div><div class="card tight">${d.prs.map(p => `<div class="li"><div class="grow"><b>${esc(exName(p.exId))}</b><div class="small muted">${fmtDate(p.date)} · ${fmtNum(p.w)}${unitShort(p.u)}${p.type === 'reps' ? ' × ' + p.r : ''}</div></div></div>`).join('')}</div>`;
@@ -2081,6 +2251,8 @@ document.addEventListener('click', ev => {
   switch (a) {
     case 'start': return startSheet(false);
     case 'quick-log': return startSheet(true);
+    case 'morning': { const t = mornings().find(s => s.date === todayISO()); return morningSheet(t && t.id); }
+    case 'm-item': UI.mItem = b.dataset.v; return render();
     case 'resume': woId = S.active; openKey = null; return go('wo');
     case 'week-sum': UI.evoTab = 'res'; UI.resTab = 'week'; return go('evo');
     case 'sess-open': return sessionSheet(b.dataset.id);
